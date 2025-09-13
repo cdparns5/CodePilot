@@ -1,0 +1,34 @@
+# 1️⃣ Go to project folder
+cd path/to/rob-nft-project
+# Make sure you're at the root where package.json and hardhat.config.js live
+
+# 2️⃣ Backup any local changes (optional but safe)
+git stash push -m "Backup before Hardhat reset"
+
+# 3️⃣ Fetch all remote branches
+git fetch --all
+
+# 4️⃣ Make sure main branch is checked out and up-to-date
+git checkout main
+git pull origin main
+
+# 5️⃣ Install all dependencies (Hardhat included)
+npm install
+
+# 6️⃣ Optional: fix minor vulnerabilities automatically
+npm audit fix
+
+# 7️⃣ Make sure Hardhat is installed locally
+npm install --save-dev hardhat
+
+# 8️⃣ Verify Hardhat version
+npx hardhat --version
+
+# 9️⃣ Check contracts exist
+ls contracts
+
+# 10️⃣ Compile contracts
+npx hardhat compile
+
+# 11️⃣ Optional: restore any stashed changes
+git stash pop

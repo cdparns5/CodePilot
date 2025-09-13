@@ -1,0 +1,28 @@
+﻿# rob/main.py
+import os
+from dotenv import load_dotenv
+from coinbase_agentkit import Agent
+
+def main():
+    load_dotenv()
+    agent = Agent(api_key=os.getenv("COINBASE_API_KEY"))
+    history = []  # 🧠 ROB's memory for this session
+
+    print("🤖 ROB is online. Type 'quit' to exit.")
+    while True:
+        user_input = input("> ")
+        if user_input.lower() in {"quit", "exit"}:
+            break
+        
+        # Add user message to history
+        history.append({"role": "user", "content": user_input})
+        
+        # Pass history to agent (if supported)
+        response = agent.run(user_input, context=history)
+        
+        # Add ROB's response to history
+        history.append({"role": "assistant", "content": response})
+        print(f"ROB: {response}")
+
+if __name__ == "__main__":
+    main()

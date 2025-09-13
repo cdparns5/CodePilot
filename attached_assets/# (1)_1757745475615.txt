@@ -1,0 +1,80 @@
+# Multi-Language CodeROB with Auto-Detection
+
+import re
+from pathlib import Path
+
+class MultiLangCodeROB(CodeROBDesktop):
+    def __init__(self):
+        super().__init__()
+        self.language_configs = {
+            "solidity": {
+                "model": "codellama:34b",
+                "extensions": [".sol"],
+                "linter": "solhint",
+                "formatter": "prettier"
+            },
+            "python": {
+                "model": "codellama:34b", 
+                "extensions": [".py"],
+                "linter": "flake8",
+                "formatter": "black"
+            },
+            "javascript": {
+                "model": "starcoder2:15b",
+                "extensions": [".js", ".ts", ".jsx", ".tsx"],
+                "linter": "eslint",
+                "formatter": "prettier"
+            }
+        }
+    
+    def detect_language(self, code_snippet):
+        """Auto-detect programming language"""
+        if re.search(r'pragma solidity|contract\s+\w+|function\s+\w+.*public', code_snippet):
+            return "solidity"
+        elif re.search(r'def\s+\w+|import\s+\w+|from\s+\w+\s+import', code_snippet):
+            return "python"  
+        elif re.search(r'function\s+\w+|const\s+\w+|let\s+\w+|var\s+\w+', code_snippet):
+            return "javascript"
+        else:
+            return "unknown"
+    
+    def optimize_for_language(self, code, language=None):
+        """Language-specific optimizations"""
+        if not language:
+            language = self.detect_language(code)
+        
+        config = self.language_configs.get(language, {})
+        model = config.get("model", self.current_model)
+        
+        # Switch to optimal model for this language
+        original_model = self.current_model
+        self.current_model = model
+        
+        prompt = f"""
+        Optimize this {language} code for:
+        - Performance
+        - Readability  
+        - Best practices
+        - Security (if applicable)
+        
+        Code:
+        {code}
+        """
+        
+        result = self.query_model(prompt)
+        
+        # Restore original model
+        self.current_model = original_model
+        return result
+    
+    def cross_language_convert(self, code, from_lang, to_lang):
+        """Convert code between languages"""
+        prompt = f"""
+        Convert this {from_lang} code to {to_lang}.
+        Maintain the same logic and functionality.
+        Follow {to_lang} best practices and idioms.
+        
+        {from_lang} code:
+        {code}
+        """
+        return self.query_model(prompt)

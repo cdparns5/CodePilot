@@ -1,0 +1,25 @@
+# CodeROB Portable - 8GB Version Setup
+
+## What fits in 8GB:
+- Ollama: ~200MB
+- TinyLlama: ~637MB (basic coding help)
+- StarCoder2-3B: ~1.7GB (decent coding)
+- Phi-3 Mini: ~2.3GB (good reasoning)
+- CodeROB Portable: ~50MB
+- **Total: ~5GB, leaving 3GB for your projects**
+
+## Installation for 8GB Drive:
+```bash
+# Install to your external drive
+cd /path/to/8gb-drive
+
+# Install portable Python (optional)
+# Download Python embeddable package
+
+# Install models
+ollama pull tinyllama        # ~637MB - Basic but fast
+ollama pull starcoder2:3b   # ~1.7GB - Best coding in size
+ollama pull phi3:mini       # ~2.3GB - Good balance
+
+# Choose ONE model to fit your needs
+```

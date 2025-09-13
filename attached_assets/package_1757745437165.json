@@ -1,0 +1,27 @@
+{
+  "name": "chuckie",
+  "version": "1.0.0",
+  "description": "This project demonstrates a basic Hardhat use case. It comes with a sample contract, a test for that contract, and a Hardhat Ignition module that deploys that contract.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@nomiclabs/hardhat-ethers": "^2.2.3",
+    "dotenv": "^17.2.2",
+    "ethers": "^5.8.0",
+    "hardhat": "^2.26.3"
+  },
+  "dependencies": {
+    "@coinbase/cdp-sdk": "^1.8.0",
+    "@openzeppelin/contracts": "^5.4.0",
+    "viem": "^2.33.2"
+  },
+  "directories": {
+    "test": "test"
+  }
+}
